@@ -1,98 +1,35 @@
-![RATRACK wordmark, rat emblem and MR-0006 mounted rack rendered from STEP](docs/ratrack-banner.png)
+# RATRACK
 
-[**Full rack · STEP**](cad/exports/step/RATRACK-MR-0006-MOUNTED.step) · [Assembly guide](cad/assemblies/README.md) · [4U test fixture](cad/exports/step/RATRACK-MR-2300-FIXTURE.step) · [Parts list](cad/preparation/MOUNTED.md) · [Documentation](docs/index.md)
+**A modular 16U, 19-inch rack built from 2020 extrusion.** The current reference is the Fusion-based F03.5 core. It uses 22 straight cuts, a single printed corner bracket design and four replaceable feet. Panels are optional.
 
-> [!NOTE]
-> **Work in Progress** — RATRACK is currently under active development. Designs may change.
+[Assembly guide in German](core/AUFBAU.md) · [Download STEP](core/RATRACK.step) · [Fusion source](core/fusion/RATRACK.py) · [BOM](core/BOM.html) · [Drill guides](core/jigs) · [Printable parts](core/print)
 
-[**16U blind joint prototype**](docs/refined-core.md) | [600 mm core STEP](cad/exports/step/RATRACK-MR-1434-CORE.step) | [Commercial fit checks](docs/whole-core.md#mr-1424--commercial-body-checks) | [Cut and drill plan](cad/exports/pdf/MR-1434-cut-drill.pdf) | [Frame interface](docs/frame-interface.md) | [Core BOM](cad/preparation/MR-1434.csv) | [Slide kits](docs/slides.md)
+![Open 16U RATRACK frame with four rail posts and two side crossmembers](core/frame.png)
 
-[Printable drill guides](docs/drill-guides.md) | [Chassis mounting studies](docs/rack-ears.md)
+## Choose a rack
 
-## What is RATRACK?
+| Project | Format | Frame | Status |
+|---|---|---|---|
+| RATRACK | 19 inch, 16U | 2020 I-type slot 5 | F03.5 prototype |
+| RATRACK Max | Larger cabinets | Dual-slot 4040, two slots per face | Planned |
+| RATRACK Mini | 10 inch | To be selected | Planned |
 
-RATRACK is a modular 19-inch equipment rack for a homelab or workshop. The metal frame carries the equipment. Removable panels, doors and fan carriers let you change how the rack opens and breathes.
+Max and Mini have no released dimensions or build files. [F04.2 side panels](panels) are a separate enclosure study for the standard frame only.
 
-[View the full-resolution MR-0006 render](docs/views/assembled.png)
+## Build the reference
 
-## Why RATRACK?
+The aluminium frame measures 530 × 630 × 760 mm. Allow 558 × 630 × 771 mm with feet. Four Penn Elcom R0863/2MM-16 strips provide 500 mm between mounting planes. Download the BOM and open it locally for supplier links. Check current prices before ordering.
 
-A deeper device can require different rail positions. A dusty room can make filter access more important than a clean front panel. RATRACK separates those decisions so builders can try a different support or intake without starting the entire enclosure again. The aim is to source standard profiles and hardware locally, with measured interfaces for replacements.
+**No tested load rating.** The frame has no integrated anti-tip device. Provide suitable independent restraint before using slide-out equipment. Confirm joint fit on offcuts before drilling a full set.
 
-## Main features
+Run the Fusion source as a Python script in Autodesk Fusion. It creates a new design. The STEP and generator use simplified commercial part envelopes. Use the actual profile and hardware drawings to confirm threads, lip engagement and clearances. Never machine an extrusion from its schematic section.
 
-- A parametric extrusion core with concealed metal connections and rear bracing
-- Independently adjustable front and rear rail banks
-- Replaceable front and underside intake carriers, guards and printable secondary parts
-- Rear mounting space for cables, power distribution and controls
-- A removable equipment platform supported through metal collars
+The reference uses RackDepth 630, FrontAxis 80, RearInset 83 and PostLength 720 in mm. BraceLength is derived. The extrusion layout follows these parameters. Hardware, rear brackets, jigs and panels are sized for the reference build. Regenerate and verify these before using other sizes. Run python core/check.py from the repository root to check the print meshes and jig centres.
 
-## Modular design
+## History and rights
 
-| Service access | Inside the rack |
-| --- | --- |
-| ![MR-0004 service configuration with both leaves at 90 degrees, extraction gauge hidden](docs/views/open.png) | ![MR-0006 with doors, roof, top platform and exterior panels hidden](docs/views/interior.png) |
-| The door study checks the path of a faceplate. Hinge hardware still needs qualification. | Remove the skins to inspect the carriers and frame. Grey blocks reserve equipment space. |
+The [previous SolidWorks design](https://github.com/NekolasxD/RATRACK/tree/aa7027dcfcf8b100e2ec08fc31df3b14fb0e7919) remains available for comparison. The cad and docs directories at the root and their regression scripts cover that earlier generation. Do not mix their drilling dimensions with F03.5.
 
-| Structural core | Concealed joint | Module separation |
-| --- | --- | --- |
-| ![MR-1300 bare extrusion frame](docs/views/frame.png) | ![Two perpendicular screws through a translucent lower frame corner](docs/views/joint.png) | ![MR-0006 with selected panels, intake, equipment and top moved apart](docs/views/exploded.png) |
+[Contributing](CONTRIBUTING.md) · [Public data policy](PRIVACY.md) · [Licensing review](docs/licensing-review.md)
 
-These views use actual STEP geometry with illustrative colours. The exploded view groups components for orientation. Follow the [interface definitions](docs/INTERFACES.md) when developing accessories. PC and NAS chassis remain separate projects.
-
-## Airflow concept
-
-Front and bottom fans feed one cold plenum. Equipment exhaust enters a separate rear space and leaves upwards through a grille or optional duct. The [thermal review](docs/thermal.md) explains the pressure and temperature measurements still needed.
-
-<img src="docs/views/air.png" width="600" alt="Centre section with blue intended intake paths and red intended exhaust paths. Concept only, no CFD.">
-
-## Reference configuration
-
-| Feature | Study value |
-| --- | --- |
-| Frame width / nominal enclosure depth | 580 / 750 mm before external hardware |
-| Rack space | 16U nominal, lower 4U reserved, 12U usable target |
-| Rail opening | 451 mm nominal in the new study |
-| Intake | Four 120 mm front and six 80 mm bottom positions |
-
-The [reference configuration](docs/reference-build.md) is one example. The core has been resized in CAD. Other modules still depend on the reference dimensions.
-
-## Current development status
-
-**v0.2 is in progress.** The next step is a short rail fixture. [Equipment checks](docs/rail-packaging.md) found constraints at the front fasteners, rear supports and cable exits. No physical load rating, thermal qualification or manufacturing release exists. Use the files for review and development.
-
-## Development roadmap
-
-| Version | Milestone | Status |
-| --- | --- | --- |
-| v0.1 | System architecture | Documented, interface decisions open |
-| v0.2 | Mechanical core validation | In progress |
-| v0.3 | Physical prototype | Planned after component review |
-| v0.4 | Enclosure and cooling | Concept studies available |
-| v0.5 | Documented reference build | Planned |
-| v0.6 | Configurable platform | Planned |
-| v1.0 | Validated public release | Pending physical evidence and licensing |
-
-## Getting started
-
-1. **Inspect** the [mounted STEP](cad/exports/step/RATRACK-MR-0006-MOUNTED.step) in a CAD viewer. Other [downloads](cad/exports/README.md) include individual modules.
-2. **Inspect** neutral exports in your CAD system. Native documents are held locally for [privacy](PRIVACY.md).
-3. **Test** with the [compatibility tools](cad/tools/README.md) or review [prototypes A–C](docs/validation.md). Start with a rail sample before committing to a frame.
-
-The historical `MR-` identifiers stay stable after the RATRACK rename to preserve model references and parts lists.
-
-## Engineering documentation
-
-[Architecture](docs/ARCHITECTURE.md) · [Project requirements](docs/PROJECT_SPEC.md) · [CAD checks](docs/CAD_EXECUTION.md) · [Mechanical calculations](docs/validation.md) · [Engineering register](docs/ENGINEERING_ISSUES.md)
-
-## Contributing
-
-Start with an [open issue](https://github.com/NekolasxD/RATRACK/issues) and the [contribution guide](CONTRIBUTING.md). Supplier drawings, measured rail sections and reproducible fit reports are especially useful.
-
-## Licensing and attribution
-
-RATRACK is independent of Voron Design. The [component register](cad/library/third_party/README.md) records upstream references. [Licensing options](docs/licensing-review.md) are under review. No open-source licence has been granted.
-
-<img src="docs/ratrack-logo.png" alt="RATRACK rat emblem" width="72" height="72">
-
-[Logo · SVG](docs/ratrack-logo.svg) · [Logo · PNG](docs/ratrack-logo.png) · [Banner · SVG](docs/ratrack.svg) · [Banner · PNG](docs/ratrack-banner.png)
+RATRACK is independent of Voron Design. The repository has no project-wide open-source licence yet. Third-party designs retain their own terms.

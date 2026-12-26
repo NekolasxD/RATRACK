@@ -1,11 +1,5 @@
 # Contributing to RATRACK
 
-Start with an [open engineering issue](docs/ENGINEERING_ISSUES.md). Discuss interface changes and redistribution rights before submitting dependent designs. Licensing remains pending.
+Use the Fusion source and guide under core for the current 19-inch frame. Treat the older cad and docs studies as reference only. Separate changes for RATRACK, Max and Mini. Include the dimensions, supplier assumptions, fit checks and unverified risks for each change.
 
-Branch from current main using `feature/<topic>`, `cad/<topic>`, `docs/<topic>` or `fix/<topic>`. Keep English commits focused and submit a draft pull request for review before merging. Include scope, affected interfaces, revision, evidence and untested assumptions.
-
-Develop modules independently against published master datums. Coordinate one active editor per binary file. Track native sources through Git LFS, preserve portable dependencies and follow the [rebuild, clean-clone and export workflow](docs/CAD_WORKFLOW.md). Record the SolidWorks version and service pack used and any compatibility limits. Current studies document 2026 SP0.0.
-
-Include module compatibility, BOM, installation instructions and milestone exports when applicable. Distinguish tested results from targets. Keep PC and NAS chassis outside project scope.
-
-Review the [privacy checklist](PRIVACY.md) before sharing changes. Use neutral exports for public CAD reviews.
+Branch from main and submit a draft pull request. Run python core/check.py and python cad/tools/check_public.py before review. Include neutral exports and a reproducible source where possible. Keep private equipment, local paths and vendor files outside Git. Follow [PRIVACY.md](PRIVACY.md). Document third-party terms. Project licensing is pending.
