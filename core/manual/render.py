@@ -36,6 +36,37 @@ P=I+[8,11,14,17]+list(range(22,30))
 F=P+[2,3,6,7]+list(range(30,38))
 B=F+brackets[-4:]
 allparts=list(range(322))
+# Fixture views in the workpiece coordinate system, in millimetres.
+def fixtures():
+ original=meshes[:]
+ p,t=original[8]
+ bar=(p[:,[2,0,1]]-[20,-255,10],t)
+ for j,(name,holes,L) in enumerate(zip('ABCDMT',[[10,80],[10,105],[10,83],[10,108],[25],[10]],[155,155,155,155,112,96])):
+  q,t=original[322+j]
+  top=name in 'AC'
+  sign=-1 if name in 'CD' else 1
+  def fit(q):
+   x,y,z=q.T
+   x=x*sign
+   if top:return np.column_stack((x,15.2-y,20-z))
+   return np.column_stack((x,z-20,15.2-y))
+  a,b=bar
+  meshes[0]=(a-[360 if name=='M' else 720 if sign<0 else 0,0,0],b)
+  meshes[1]=(fit(q),t)
+  eye=np.array([-.29*sign,-1,.78])
+  mid=np.array([sign*(L*.5-6) if name!='M' else 25, -4,4])
+  scale=max(39,L/4)
+  ids=[0,1]
+  if name=='M':
+   meshes[2]=(np.array([[x,y,z] for x in [24.65,25.35] for y,z in [(-10.1,10.25),(10.1,10.25)] ]),np.array([[0,1,2],[1,2,3]]))
+   ids.append(2)
+  draw('fit'+name,ids,[1],eye=eye,zoom=(mid,scale),size=(1440,600),colors={0:navy,2:gold})
+  e=eye/np.linalg.norm(eye);u=np.cross([0,0,1],e);u/=np.linalg.norm(u);v1=np.cross(e,u)
+  uv=(fit(np.array([[h,15.2,0] for h in holes]))-mid)@np.stack([u,-v1]).T*100/scale+[240,100]
+  print(name,uv.round(1).tolist())
+ meshes[:]=original
+fixtures()
+
 draw('cover',allparts,brackets,size=(1580,1660),colors={i:navy for i in range(22) if i not in rails})
 draw('jig',[322,323,324,325],(322,324),eye=(.38,-1,1.35),offset={i:[0,(325-i)*39,0] for i in range(322,326)},colors={323:teal,325:teal})
 draw('M',[326],[326],eye=(.4,-1,.8))

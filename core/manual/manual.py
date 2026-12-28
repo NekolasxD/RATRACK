@@ -59,7 +59,7 @@ def instructions(items,steps,top=476):
   y=wrap(256,y,302,s,11.3)+10
  assert y<755,(y,steps)
 def step(title,sub,img,items,steps,note,detail=None):
- start(('Tür   /   %02d'%(page-19) if page>=20 else 'Core   /   %02d'%(page-7)),title,sub)
+ start(('Tür   /   %02d'%(page-22) if page>=23 else 'Core   /   %02d'%(page-10)),title,sub)
  if detail:
   pic(img,25,142,315,314);pic(detail[0],342,173,210,210)
   txt(447,410,detail[1],9,B,teal,1)
@@ -99,6 +99,36 @@ txt(35,610,'Bohrungen je Profil',14,B)
 for j,t in enumerate(['4 × 630   /   Je acht Zugänge. An beiden Enden kreuzen sich zwei Bohrungen bei 10 mm.','4 × 720   /   Nur Schienenpfosten mittig durchbohren. Eckpfosten bleiben seitlich intakt.','2 × 760   /   Je zwei Zugänge auf derselben Seitenfläche. Türfront bleibt unversehrt.']):
  txt(35,639+j*26,t,10.6)
 finish('Erst am Reststück testen. Profil und Lehre festspannen, Schutzbrille tragen und rechtwinklig durch beide Profilwände bohren. Alle Maße in mm. Keine Vorlage zum Aufkleben.')
+def fixture(y,n,title,desc,points):
+ rect(34,y,28,25,ink);txt(48,y+17,n,13,B,white,1)
+ txt(74,y+17,title,13,B)
+ pic('fit'+n,57,y+35,480,200)
+ if n=='M':
+  txt(223,y+57,'360 mm',10,B,teal,1)
+  line(223,y+62,281,y+92,teal,1)
+  line(281,y+92,289,y+110,'#FFC928',2)
+ for x,h in points:
+  x+=57;h+=y+35
+  dx,dy=(0,-46) if n in 'AC' else (-15 if n in 'CD' else 15,33)
+  for col,w in [(white,5),(ink,2)]:
+   line(x+dx,h+dy,x,h,col,w)
+   for k in [-1,1]:line(x,h,x+dx*.22+k*dy*.10,h+dy*.22-k*dx*.10,col,w)
+  dot(x,h,2,white)
+ assert wrap(36,y+254,520,desc,11)<y+290
+for no,end,a,b in [('03','Vorderende','A','B'),('04','Hinterende','C','D')]:
+ front=a=='A'
+ start('Werkstatt   /   '+no,'630er  /  Lehren am '+end,'Vorn ist im Bild links, hinten rechts. Die geschlossene orange Stirnwand ist der Anschlag. Die Pfeile zeigen, wo du den Bohrer senkrecht zur jeweiligen Fläche ansetzt.')
+ fixture(142,a,'Von oben bohren   /   '+('1 Kerbe' if front else '3 Kerben'),
+ 'Setze die offene U-Seite von oben auf das Profil. Schiebe den Anschlag bündig ans '+end+'. Spanne die Lehre fest und bohre bei 10 und '+('80' if front else '83')+' mm ab diesem Ende.',[(86,88),(258,58)] if front else [(394,88),(215,56)])
+ line(34,430,561,430,ice,2)
+ fixture(441,b,'Seitlich bohren   /   '+('2 Kerben' if front else '4 Kerben'),
+ 'Nimm '+a+' ab. Setze '+b+' an der Außenflanke an. Der Anschlag bleibt am '+end+'. Bohre quer durch das Profil bei 10 und '+('105' if front else '108')+' mm ab diesem Ende.',[(100,158),(334,118)] if front else [(380,158),(139,116)])
+ finish('Der Zugang bei 10 mm wird aus zwei Richtungen gebohrt. Prüfe vor dem Bohren, ob der Anschlag plan anliegt und die Lehre an beiden Seiten über das Profil greift.')
+start('Werkstatt   /   05','Mittig oder am Ende ansetzen','Die beiden Lehren führen den Bohrer seitlich ins liegende Profil. M sitzt frei auf der Markierung. T hat einen festen Anschlag an der Stirnseite.')
+fixture(142,'M','Schienenpfosten   /   720 mm   /   Vorderseite','Zeichne bei 360 mm einen Strich um den Pfosten. Richte beide Sichtschlitze am Strich aus. Spanne M fest und bohre von der späteren Vorderseite zur Rückseite.',[(251,132)])
+line(34,430,561,430,ice,2)
+fixture(441,'T','Türprofil   /   760 mm   /   Außenseite','Lege T mit den fünf Kerben seitlich an. Drücke die Stirnwand ans Profilende und spanne T fest. Bohre bei 10 mm. Setze T am anderen Ende auf derselben Profilseite an.',[(173,146)])
+finish('Bei T bleibt die Türfront frei. Markiere vor dem Umsetzen die Bohrseite über die ganze Länge. Die beiden Zugänge liegen bei 10 und 750 mm ab Unterkante.')
 start('Core   /   Vorbereitung','Was du für den Rahmen brauchst','22 Aluminiumprofile mit vier offenen Nuten. Schnittflächen entgraten und gleich lange Teile paarweise vergleichen.')
 rows(148,[('ANZAHL','LÄNGE','VERWENDUNG','BEARBEITUNG'),('4 ×','630','Längsträger','A, B, C und D'),('4 ×','720','Schienenpfosten','M + beidseitig M5'),('4 ×','720','Eckpfosten','nur beidseitig M5'),('8 ×','490','Querträger','beidseitig M5'),('2 ×','447','Mittelstreben','beidseitig M5')],[79,76,176,196])
 pic(22,35,370,135,105);pic(58,284,370,135,105)
