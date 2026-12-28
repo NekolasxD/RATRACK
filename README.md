@@ -2,9 +2,15 @@
 
 A modular **19-inch, 16U equipment rack** built from 2020 aluminium profiles. The core uses 22 straight cuts, a single corner bracket design and four replaceable feet. Panels are optional.
 
-[**Illustrated assembly manual · Deutsch · PDF**](core/RATRACK.pdf) · [STEP assembly](core/RATRACK.step) · [Fusion generator](core/fusion/RATRACK.py) · [Parts and prices](core/BOM.html)
+[**Core + door assembly manual · Deutsch · PDF**](core/RATRACK.pdf) · [STEP assembly](core/RATRACK.step) · [Fusion generator](core/fusion/RATRACK.py) · [Parts and prices](core/BOM.html)
 
 ![Assembled RATRACK prototype](core/frame.png)
+
+## Core and door workshop files
+
+[Cutting and drilling sheets (DE)](core/Werkstatt.pdf) · [Cut list](core/Zuschnitt.csv) · [Door prints](panels/print)
+
+The optional F04.2 door adds two 760 mm uprights and two 490 mm crossbars. Use guide T for the uprights. Insert six extra nuts into the front left core post before closing the frame. The STEP assembly and priced BOM cover the core. Door hardware is provisional.
 
 ## Build a core
 

@@ -3,7 +3,7 @@ from reportlab.lib.colors import HexColor
 from reportlab.lib.utils import simpleSplit
 from pathlib import Path
 C=Canvas('core/RATRACK.pdf',pagesize=(595,842),invariant=True)
-C.setTitle('RATRACK   /   Core 16 HE   /   Montage')
+C.setTitle('RATRACK   /   Core und Tür 16 HE   /   Montage')
 C.setAuthor('RATRACK')
 ink='#162F40';red='#DB431D';teal='#00797F';grey='#526978';ice='#EDF3F5';white='#FFFFFF'
 B='Helvetica-Bold';R='Helvetica';page=0
@@ -16,7 +16,7 @@ def wrap(x,y,w,s,size=11,font=R,col=ink):
   txt(x,y,l,size,font,col);y+=size*1.36
  return y
 def pic(n,x,y,w,h):
- C.drawImage('renders.tmp/'+str(n)+'.png',x,842-y-h,w,h,preserveAspectRatio=True,anchor='c')
+ C.drawImage(('core/manual/door/' if Path('core/manual/door/'+str(n)+'.png').exists() else 'renders.tmp/')+str(n)+'.png',x,842-y-h,w,h,preserveAspectRatio=True,anchor='c')
 def line(x,y,a,b,col=grey,t=1):
  C.setStrokeColor(HexColor(col));C.setLineWidth(t);C.line(x,842-y,a,842-b)
 def dot(x,y,r,col):
@@ -31,7 +31,7 @@ def start(section,title,sub):
 def finish(note):
  rect(34,736,527,54,ice);rect(34,736,4,54,teal)
  assert wrap(48,756,502,note,10.6,B)<800,note
- txt(34,819,'F03.5    /    16 HE     +     2020     /     PROTOTYP',9,B,grey)
+ txt(34,819,'F03.5  +  F04.2    /    16 HE     +     2020     /     PROTOTYP',9,B,grey)
  txt(561,819,'%02d'%page,12,B,red,2);C.showPage()
 def rows(y,data,widths,dy=35):
  for i,rr in enumerate(data):
@@ -59,7 +59,7 @@ def instructions(items,steps,top=476):
   y=wrap(256,y,302,s,11.3)+10
  assert y<755,(y,steps)
 def step(title,sub,img,items,steps,note,detail=None):
- start('Montage   /   %02d'%(page-5),title,sub)
+ start(('Tür   /   %02d'%(page-19) if page>=20 else 'Core   /   %02d'%(page-7)),title,sub)
  if detail:
   pic(img,25,142,315,314);pic(detail[0],342,173,210,210)
   txt(447,410,detail[1],9,B,teal,1)
@@ -74,15 +74,32 @@ def step(title,sub,img,items,steps,note,detail=None):
  instructions(items.split(';'),steps);finish(note)
 page=1
 rect(0,0,595,160,ink);rect(34,26,32,6,red)
-txt(34,92,'RATRACK',59,B,white);txt(37,130,'MONTAGEANLEITUNG    /    CORE   +   16 HE',15,B,white)
-pic('cover',22,166,551,518)
+txt(34,92,'RATRACK',59,B,white);txt(37,130,'MONTAGEANLEITUNG    /    CORE + TÜR    /    16 HE',15,B,white)
+pic('open',22,166,551,518)
 rect(34,696,527,2,ink)
-for x,t,s in [(35,'BAUREIHE','F03.5'),(181,'RAHMEN','2020   /   Nut 5'),(371,'MIT FÜSSEN','558 × 630 × 771 mm')]:
+for x,t,s in [(35,'CORE','F03.5'),(181,'RAHMEN','2020   /   Nut 5'),(371,'TÜR   /   F04.2','530 × 760 mm')]:
  txt(x,720,t,9,B,teal);txt(x,747,s,16,B)
 txt(35,789,'PROTOTYP    /    Keine bestätigte Traglast. Vor Betrieb mit Auszügen gegen Kippen sichern.',10,B,red)
 txt(35,815,'DE     /     Alle Maße in mm     /     Darstellungen nicht maßstäblich',10,R,grey)
 C.showPage()
-start('Vorbereitung','Was du für den Rahmen brauchst','22 Aluminiumprofile mit vier offenen Nuten. Schnittflächen entgraten und gleich lange Teile paarweise vergleichen.')
+
+start('Werkstatt   /   01','Zuschnitt für Core und Tür','2020 I-Typ, Nut 5, vier offene Nuten. Bestelle die angegebenen Fertiglängen. Beim eigenen Zuschnitt kommen Sägefugen und Besäumung zum Materialbedarf hinzu.')
+rows(151,[('SATZ','STÜCK','LÄNGE','BAUTEIL','LEHRE','M5'),('Core','4','630','Längsträger','A bis D','ohne'),('Core','4','720','Schienenpfosten','M','beide'),('Core','4','720','Eckpfosten','-','beide'),('Core','8','490','Querträger','-','beide'),('Core','2','447','Mittelstreben','-','beide'),('Tür','2','760','Seitenprofile','T','ohne'),('Tür','2','490','Querträger','-','beide')],[71,66,74,151,82,83],36)
+for x,n,v in [(35,'CORE   /   22 TEILE','13,094 m'),(215,'TÜR   /   4 TEILE','2,500 m'),(394,'GESAMT   /   26 TEILE','15,594 m')]:
+ txt(x,476,n,10,B,teal);txt(x,507,v,21,B)
+line(35,530,560,530,ink)
+for j,(a,b) in enumerate([('Sortieren','Zehn 490er ablängen. Zwei davon für die Tür zurücklegen. Die vier Türprofile sind im Entwurf schwarz eloxiert.'),('Gewinde','„Beide“ bedeutet je ein M5 × 0,8 in beide Stirnseiten. Je 16 mm nutzbare Gewindetiefe vorsehen. Kernloch am Muster prüfen.'),('Kontrolle','40 Stirngewinde und 40 Werkzeugzugänge Ø4 für 40 Blind Joints mit M5 × 16. Davon entfallen jeweils vier auf die Tür.')]):
+ txt(35,560+j*57,a,12,B);wrap(145,560+j*57,408,b,11)
+finish('Vor dem Zusammenbau  /  Zusätzlich zu den 92 M4-Nutensteinen des Core brauchst du 14 für die Tür. Sechs davon kommen schon beim Einbau der Eckpfosten in den Core.')
+start('Werkstatt   /   02','Sechs Bohrhilfen, drei Profillängen','Je ein Exemplar A, B, C, D, M und T drucken. Die Führung hat Ø4,2 für den Ø4-Bohrer. Die Bohrungen dienen dem Innensechskant. In diese Löcher kommt kein Gewinde.')
+pic('jig',30,141,256,146);pic('M',296,144,122,137);pic('T',436,144,118,137)
+for x,l in [(156,'A bis D   /   630'),(358,'M   /   720'),(495,'T   /   760')]:txt(x,304,l,11,B,teal,1)
+rows(326,[('HILFE','KENNUNG','BEZUG','ABSTAND','RICHTUNG'),('A','1 Kerbe','vorn','10 und 80','oben > unten'),('B','2 Kerben','vorn','10 und 105','seitlich'),('C','3 Kerben','hinten','10 und 83','oben > unten'),('D','4 Kerben','hinten','10 und 108','seitlich'),('M','Sichtschlitz','Mitte','360 ab Ende','vorn > hinten'),('T','5 Kerben','beide Enden','je 10','seitlich')],[62,102,108,119,136],35)
+txt(35,610,'Bohrungen je Profil',14,B)
+for j,t in enumerate(['4 × 630   /   Je acht Zugänge. An beiden Enden kreuzen sich zwei Bohrungen bei 10 mm.','4 × 720   /   Nur Schienenpfosten mittig durchbohren. Eckpfosten bleiben seitlich intakt.','2 × 760   /   Je zwei Zugänge auf derselben Seitenfläche. Türfront bleibt unversehrt.']):
+ txt(35,639+j*26,t,10.6)
+finish('Erst am Reststück testen. Profil und Lehre festspannen, Schutzbrille tragen und rechtwinklig durch beide Profilwände bohren. Alle Maße in mm. Keine Vorlage zum Aufkleben.')
+start('Core   /   Vorbereitung','Was du für den Rahmen brauchst','22 Aluminiumprofile mit vier offenen Nuten. Schnittflächen entgraten und gleich lange Teile paarweise vergleichen.')
 rows(148,[('ANZAHL','LÄNGE','VERWENDUNG','BEARBEITUNG'),('4 ×','630','Längsträger','A, B, C und D'),('4 ×','720','Schienenpfosten','M + beidseitig M5'),('4 ×','720','Eckpfosten','nur beidseitig M5'),('8 ×','490','Querträger','beidseitig M5'),('2 ×','447','Mittelstreben','beidseitig M5')],[79,76,176,196])
 pic(22,35,370,135,105);pic(58,284,370,135,105)
 txt(39,498,'36 × Inside46',14,B);txt(288,498,'4 × Foot120',14,B)
@@ -92,7 +109,7 @@ rect(34,595,527,103,ice)
 txt(46,617,'Werkzeug',13,B)
 wrap(46,639,494,'Messschieber, Winkel, Maßband, Stift, Zwingen, Bohrständer, Metallbohrer Ø4, Entgrater, Gewindebohrer M5 × 0,8 mit Windeisen, Schneidmittel, Schutzbrille und gerade Innensechskantschlüssel 2,5 und 3 mm.')
 finish('Die 720er sofort in zwei Gruppen markieren. Nur die vier Schienenpfosten erhalten eine mittige Querbohrung.')
-start('Vorbereitung','Schrauben und Nutensteine','Lege die Teile in getrennte Schalen. Alle Schrauben haben einen niedrigen Linsenkopf mit Innensechskant nach ISO 7380-1.')
+start('Core   /   Vorbereitung','Schrauben und Nutensteine','Lege die Teile in getrennte Schalen. Alle Schrauben haben einen niedrigen Linsenkopf mit Innensechskant nach ISO 7380-1.')
 for j,(im,n,s) in enumerate([(244,'36 × M5 × 16','Profilverbindungen'),(62,'72 × M4 × 10','Innenwinkel'),(190,'8 × M4 × 12','Standfüße'),(194,'12 × M4 × 8','Rackschienen'),(63,'92 × M4','Nutenstein für Nut 5'),(198,'12 × DIN 125','Scheibe für M4'),(196,'12 × 0,20 mm','DIN 988, 5 × 10'),(197,'12 × 0,25 mm','DIN 988, 5 × 10')]):
  x=35+(j%3)*178;y=151+j//3*180
  pic(im,x+13,y,128,100);txt(x+79,y+120,n,12,B,ink,1);txt(x+79,y+139,s,10,R,grey,1)
@@ -142,7 +159,7 @@ finish('Reihenfolge in einer gemeinsamen Nut beachten. Ein bereits eingefädelte
 step('Zwei H-Rahmen bauen','Die Mengen gelten zusammen für beide Seiten. Die Querbohrung jedes Schienenpfostens zeigt in Richtung der Mittelstrebe.','H','4 ×|720 mit Bohrung;2 ×|447;4 ×|M5 × 16, lose;8 ×|Inside46;16 ×|M4 × 10 + Stein',['Lege zwei Pfosten parallel. Schiebe in die zugewandten Nuten je zwei Steine für die unteren Winkel. Bereite die Nuten der Mittelstrebe vor.','Fädle die Köpfe der Mittelstrebe gleichzeitig ein. Schiebe die Strebe bis zur 360er Markierung. Setze darüber je zwei weitere Steine ein.','Ziehe über die Querbohrungen an. Setze oben und unten an beiden Enden je einen Winkel. Baue die zweite Seite spiegelbildlich.'],'Je H-Rahmen beträgt der Achsabstand 467 mm. Die drei Steine der Rackschiene gehören in die zum Geräteraum gerichtete Nut.',('mid','ZWEI WINKEL JE ENDE'))
 step('Längsträger aufschieben','Seitenansicht von rechts. Vorn ist links. Achte auf die unterschiedliche Lage der Bohrungen an beiden Enden.','side','2 ×|H-Rahmen;4 ×|630;8 ×|M5 × 16, lose;8 ×|Inside46;16 ×|M4 × 10 + Stein',['Lege einen H-Rahmen flach. Richte beide 630er mit derselben Vorderkante aus. Die Bohrungen bei 80 und 547 zeigen zu den Pfosten.','Schiebe beide Träger parallel auf. Reihenfolge je Nut ab dem offenen Ende ist ein Stein, erster Kopf, zwei Steine, zweiter Kopf, Stein.','Justiere die Pfostenachsen auf 80 und 547. Setze an den vier Anschlüssen je einen Winkel zur Mitte hin. Wiederhole das spiegelbildlich.'],'Die äußeren Steine bleiben für die Eckpfosten. Die zwei unteren Längsträger brauchen zusätzlich vier Steine je Unterseite.')
 step('Innere Querträger einsetzen','Stelle die Seitenteile parallel auf eine ebene Fläche. Sichere sie mit einer zweiten Person oder geeigneten Stützen gegen Umfallen.','inner','2 ×|Seitenteile;4 ×|490;8 ×|M5 × 16, lose',['Halte zwischen den Seitenrahmen 490 mm Abstand. Die Nuten für die Querträger zeigen zueinander.','Führe die ersten beiden Querträger von vorn ein. Schiebe die Köpfe gleichmäßig bis zu den Bohrungen bei 105 mm.','Führe die übrigen beiden von hinten ein. Ihre Achsen liegen 522 mm ab vorn. Über die seitlichen Zugänge locker fixieren.'],'Vor den äußeren Querträgern je einen Stein von jedem Ende in die inneren seitlichen Nuten legen. Sie werden für die waagerechten Winkel benötigt.')
-step('Vier Eckpfosten einschieben','Verwende jetzt die vier 720er ohne Querbohrung. Die Stirngewinde sind bereits mit den M5-Schrauben bestückt.','posts','4 ×|720 ohne Querloch;8 ×|M5 × 16, lose;8 ×|Inside46;16 ×|M4 × 10 + Stein',['Je zwei Steine in die zur Seitenmitte gerichtete Nut einsetzen. Die hinteren Pfosten erhalten je zwei weitere für die Rückseite.','Schiebe jeden Eckpfosten mit beiden Köpfen gleichzeitig zwischen oberen und unteren Längsträger. Die Stirnseiten stehen bündig.','Richte auf 10 und 620 mm aus. Setze je einen senkrechten Winkel oben und unten an jedem Eckpfosten.'],'Die Vorderseite bleibt zwischen den Schienen frei. Die vier zusätzlichen rückwärtigen Winkel folgen erst nach den Querträgern.')
+step('Vier Eckpfosten einschieben','Verwende jetzt die vier 720er ohne Querbohrung. Die Stirngewinde sind bereits mit den M5-Schrauben bestückt.','posts','4 ×|720 ohne Querloch;8 ×|M5 × 16, lose;8 ×|Inside46;16 ×|M4 × 10 + Stein;6 ×|M4-Stein für Tür',['Je zwei Steine in die zur Seitenmitte gerichtete Nut einsetzen. Die hinteren Pfosten erhalten je zwei weitere für die Rückseite.','Schiebe jeden Eckpfosten mit beiden Köpfen gleichzeitig zwischen oberen und unteren Längsträger. Die Stirnseiten stehen bündig.','Richte auf 10 und 620 mm aus. Setze je einen senkrechten Winkel oben und unten an jedem Eckpfosten.'],'Vor dem Einschieben für die Tür sechs zusätzliche M4-Steine in die linke Außennut des vorderen linken Eckpfostens setzen. Diese gehören nicht zu den 92 Core-Steinen.')
 step('Boden und Deckel schließen','Die letzten vier Querträger sitzen an den Außenkanten. Die waagerechten Winkel liegen innerhalb des Boden- und Deckenrahmens.','end','4 ×|490;8 ×|M5 × 16, lose;8 ×|Inside46;16 ×|M4 × 10 + Stein',['Lege zwei Steine pro Querträger für die waagerechten Winkel ein. Beide hinteren Profile brauchen je zwei weitere für die Rückseite.','Schiebe die Querträger auf die Achsen 10 und 620. Prüfe die Außenbreite von 530 mm vorn und hinten.','Verbinde die inneren Nuten der Quer- und Längsträger an jeder Ecke mit einem Winkel. Ziehe die Schrauben vorerst nur leicht an.'],'Boden und Deckel erhalten je vier waagerechte Winkel. Die beiden inneren Querträger jeder Ebene bleiben ohne Winkel.',('deck','DETAIL  /  BODENECKE'))
 step('Rückseite ausrichten','Vier weitere Inside46 stabilisieren die hinteren Ecken. Die Detailansicht zeigt die Verbindung von innen.','rear','4 ×|Inside46;8 ×|M4 × 10 + Stein;1 ×|Winkel und Maßband',['Verbinde jeden hinteren Eckpfosten oben und unten mit dem benachbarten äußeren Querträger.','Miss die beiden Diagonalen jeder Rahmenfläche zwischen denselben Bezugspunkten. Richte den Rahmen aus, bis die Maße jeweils übereinstimmen.','Ziehe zuerst die Blind Joints, danach die Winkel schrittweise an. Beachte die Vorgaben der gewählten Hardware. Erneut nachmessen.'],'Winkelkontrolle  /  8 an den Mittelstreben + 8 an den Schienenpfosten + 8 an den Eckpfosten + 8 waagerecht + 4 hinten = 36.',('rearzoom','HINTEN LINKS  /  UNTEN'))
 step('Füße unter den Lastpfad setzen','Ansicht von unten. Die Füße sitzen direkt unter den vier Schienenpfosten. Der Rahmen muss für diesen Schritt sicher abgestützt sein.','feet','4 ×|Foot120;8 ×|M4 × 12;8 ×|Nutenstein M4',['Richte die längliche Seite parallel zum unteren 630er aus. Die Schraubentaschen zeigen zum Boden.','Zentriere die Füße bei 80 und 547 mm ab Vorderkante. Die Schrauben liegen bei 62 und 98 bzw. 529 und 565 mm.','Ziehe beide Schrauben gleichmäßig an. Die Köpfe dürfen nicht herausstehen. Durch die mittlere Öffnung bleibt der Blind Joint erreichbar.'],'Rahmen aufstellen und prüfen, ob alle vier Füße vollflächig aufliegen. Kippeln vor dem Einbau der Schienen beheben.',('foot','SCHRAUBENTASCHEN UNTEN'))
@@ -156,4 +173,19 @@ arrow(502,303,466,303)
 instructions(['1 ×|Schraube je Loch','1 ×|DIN 125 M4','2 ×|Passscheiben nach Maß','1 ×|Nutenstein'],['Stecke die normale Unterlegscheibe auf die M4-Schraube. Führe die Schraube durch die Seitenbohrung der Schiene.','Lege die gemessene Ausgleichsdicke zwischen Blech und Profil. Beginne mit 0,20 + 0,25 mm, wenn der Spalt 0,45 mm beträgt.','Drehe die Schraube in den Nutenstein und prüfe den Gewindeeingriff. Alle zwölf Stellen zunächst locker montieren.'],477)
 finish('Die 0,45 mm sind ein CAD-Sollwert. Die Schiene darf sich beim Festziehen nicht verbiegen. Das Maß am tatsächlichen Schienenpaar prüfen.')
 step('Core prüfen und abnehmen','Der Aufbau ist jetzt vollständig. Nutze eine echte 19-Zoll-Frontplatte oder eine passende Prüflehre, bevor du Geräte einsetzt.','done','16 HE|freie Einbauhöhe;465,1|Lochmitten quer;500|Tiefe der Ebenen;558|Breite mit Füßen;771|Höhe mit Füßen',['Kontrolliere den Lochabstand links/rechts oben, mittig und unten. Die Frontplatte muss spannungsfrei passen. Ziehe die Schienen danach fest.','Prüfe alle Verbindungen, Füße und Druckteile auf Spiel, Risse und Verformung. Die hinteren Winkel beginnen 610,5 mm ab vorn.','Lass die Kippsicherung und die zulässige Last vor dem Einsatz beurteilen. Dokumentiere Abweichungen für den nächsten Aufbau.'],'STOPP  /  Der Core hat keine integrierte Kippsicherung. Keine Geräte am ungesicherten Rack ausziehen. Eine Tragfähigkeit von 100 kg ist nicht nachgewiesen.')
+
+start('Tür   /   01','Die Seitenprofile bohren','Lehre T erkennst du an fünf Kerben. Beide 760er stehen später durchgehend von unten bis oben. Die Bohrungen zeigen nach links und rechts.')
+pic('T',42,141,200,155);pic('drill',320,137,205,172)
+txt(145,318,'T   /   ENDANSCHLAG',10,B,teal,1);txt(421,318,'SEITLICHER ZUGANG',10,B,teal,1)
+rect(46,386,503,24,ink);rect(46,394,503,7,grey)
+for x,t,k in [(53,'10',83),(542,'750',512)]:
+ dot(x,398,4,white);dot(x,398,2,red);line(x,391,k,365,red);txt(k,359,t,11,B,red,1)
+txt(46,431,'0   /   UNTEN',9,B,teal);txt(549,431,'760   /   OBEN',9,B,teal,2)
+instructions(['2 ×|760 mm','1 ×|Lehre T','1 ×|Bohrer Ø4','2 ×|490 mm','1 ×|Gewindebohrer M5'],['Markiere an jedem langen Profil die äußere Seitenfläche. Schiebe T bis zum Anschlag auf das untere Ende. Spanne beides fest.','Bohre mittig in der Nut durch beide Wände. Setze T am anderen Ende auf dieselbe Fläche. Wiederhole das am zweiten Profil und entgrate alle vier Zugänge.','Schneide nur an den zwei kurzen Profilen beidseitig M5 × 0,8 in den Kern. Prüfe 16 mm nutzbare Tiefe.'])
+finish('Probe  /  Der gerade SW3-Schlüssel muss von der Seite bis zum Schraubenkopf des Querträgers reichen. Die Vorderseite bleibt für Scharniere und Griff frei.')
+step('Türrahmen zusammenstecken','Vorderansicht. Die beiden 490er liegen zwischen den langen Seitenprofilen. Orange markiert die Querträger.','frame','2 ×|760 mit Bohrungen;2 ×|490 mit Gewinde;4 ×|M5 × 16 ISO 7380-1;8 ×|M4-Stein Nut 5;1 ×|SW3',['Lege beide 760er mit der Front nach oben aus. Schiebe links sechs und rechts zwei Steine in die nach oben offene Frontnut.','Drehe die M5 lose in die vier Stirngewinde. Fädle die Köpfe von oben und unten in die einander zugewandten Nuten der 760er ein.','Stelle beide Querträger außen bündig. Miss beide Diagonalen und ziehe die Schrauben durch die seitlichen Zugänge über Kreuz fest.'],'Außen 530 × 760 mm   /   Innen 490 × 720 mm. Beide Außendiagonalen sollen gleich lang sein und jeweils etwa 926,6 mm messen.')
+step('Türflügel und Griff befestigen','Alle Höhen beziehen sich auf die Unterkante der Tür. Miss bis zur Schraubenmitte. Die Druckteile werden direkt in der vorderen Nut befestigt.','leaf','3 ×|Leaf;1 ×|Grip;8 ×|M4-Schraube;8 ×|Stein im Rahmen',['Setze links je zwei Steine auf 101 und 113, 381 und 393 sowie 661 und 673 mm. Die Scharnierrollen ragen über den linken Rand hinaus.','Schraube die drei Leaf-Teile lose an. Prüfe, ob beide Steine je Paar bei 12 mm Lochabstand nebeneinander passen.','Setze den Griff rechts auf 320 und 440 mm. Wähle die Schraubenlängen am Muster so, dass die Steine greifen und die Spitzen den Nutgrund nicht berühren.'],'Die Ø4,5-Löcher sitzen im Druckteil. Keine zusätzlichen Profilbohrungen setzen. Die M4-Längen für Griff und Scharnier sind noch nicht am realen Aufbau bestätigt.',('handle','GRIFF   /   120 mm LOCHABSTAND'))
+step('Tür zur Probe einhängen','Die festen Hälften sitzen außen links am vorderen Eckpfosten. Bezug ist die Unterkante des Core ohne Füße. Die Tür zunächst ohne Scheibe anpassen.','gasket','3 ×|Fixed;6 ×|M4-Schraube;6 ×|Stein im Eckpfosten;3 ×|Bolzen Ø5 × 54;3 ×|Bolzensicherung',['Befestige Fixed an den vorbereiteten Steinen. Schraubenmitten ab Core-Unterkante bei 76 und 88, 356 und 368 sowie 636 und 648 mm.','Stütze die Tür unten bündig zum Core ab. Richte alle Rollen auf einer Achse aus. Leaf sitzt jeweils 1 mm oberhalb von Fixed.','Stecke die Bolzen probeweise durch die Rollen. Prüfe den Schwenkweg und nimm den Flügel zum Verkleben wieder ab.'],'Bolzensicherung und Schraubenlängen sind offen. Die Tür bis zur gesicherten Montage abstützen. Die orange Dichtung im Bild folgt später.',('hinge','BOLZEN   /   VON OBEN'))
+step('Scheibe von hinten aufkleben','Rückansicht. Die transparente Scheibe liegt auf der Rückseite des Türrahmens. Die orange markierten Streifen zeigen die Klebeflächen.','glass','1 ×|Polycarbonat 512 × 742 × 3;2 ×|Klebeband 10 × 1, Länge 738;2 ×|Klebeband 10 × 1, Länge 490',['Lege den Rahmen mit der Front nach unten auf Abstandsklötze. Entlaste Griff und Scharniere. Lege die Scheibe trocken auf und markiere rundum 9 mm Rand.','Reinige nach Vorgabe des Klebebandherstellers. Klebe die Streifen innen bündig an die lichte Öffnung. Die langen Streifen beginnen 11 mm über der Unterkante.','Richte die Scheibe an den Markierungen aus. Ziehe die Schutzstreifen ab und drücke die Scheibe gleichmäßig an. Beachte die vorgeschriebene Wartezeit.'],'Nur ein für Polycarbonat und eloxiertes Aluminium geeignetes, ausreichend tragfähiges Klebesystem verwenden. Die Scheibe erhält keine Bohrungen.')
+step('Dichtung und Verschluss prüfen','Die Dichtung sitzt auf dem Core. Rechts liegen die Gegenbleche an der Rückseite der Tür. Die Magnetmaße beschreiben den vorgesehenen Bauraum.','gasket','1 ×|Schaumband 4 × 1, ca. 2,47 m;4 ×|Magnetplatz 8 × 24 × 3,75;4 ×|Gegenblech 8 × 24 × 1',['Klebe das Band als Rechteck mit Außenmaß 501 × 731 mm auf die Front. Halte ringsum 14,5 mm Abstand zur Außenkante. Stoßstellen ohne Überlappung schließen.','Teste die Magnetpaare rechts mit Unterkanten bei 90, 275, 485 und 670 mm ab Rahmenunterkante. Prüfe die Gesamtdicke einschließlich Befestigung.','Hänge die abgestützte Tür ein und sichere die Bolzen. Prüfe den Anpressdruck ringsum mit einem Papierstreifen. Die Dichtung ist geschlossen mit 0,75 mm geplant.'],'Prototyp  /  Haltekraft, Befestigung und Dichtheit sind noch nicht erprobt. Prüfe vor dem Betrieb, ob die Tür frei schwenkt und alle Auszüge passieren können.',('catch','RECHTS   /   MAGNETPAAR'))
 C.save()

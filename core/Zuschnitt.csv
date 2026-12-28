@@ -1,0 +1,8 @@
+﻿Satz;Bauteil;Profil;Anzahl;Laenge_mm;Lehre;M5_Stirngewinde_pro_Teil;Durchgang_4mm_pro_Teil
+Core;Längsträger;2020 I Nut 5;4;630;A+B+C+D;0;8
+Core;Schienenpfosten;2020 I Nut 5;4;720;M;2;1
+Core;Eckpfosten;2020 I Nut 5;4;720;-;2;0
+Core;Querträger;2020 I Nut 5;8;490;-;2;0
+Core;Mittelstreben;2020 I Nut 5;2;447;-;2;0
+Tür;Seitenprofil;2020 I Nut 5 schwarz;2;760;T;0;2
+Tür;Querträger;2020 I Nut 5 schwarz;2;490;-;2;0
