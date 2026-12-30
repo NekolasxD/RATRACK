@@ -1,0 +1,63 @@
+{
+    "layer_height": "0.30",
+    "initial_layer_print_height": "0.24",
+    "wall_loops": "2",
+    "top_shell_layers": "3",
+    "bottom_shell_layers": "3",
+    "sparse_infill_density": "12%",
+    "enable_support": "0",
+    "brim_type": "no_brim",
+    "skirt_loops": "0",
+    "wall_generator": "arachne",
+    "line_width": "0.48",
+    "outer_wall_line_width": "0.48",
+    "inner_wall_line_width": "0.48",
+    "internal_solid_infill_line_width": "0.48",
+    "top_surface_line_width": "0.48",
+    "sparse_infill_line_width": "0.48",
+    "print_settings_id": "0.30mm RATRACK ABS @Voron",
+    "sparse_infill_pattern": "gyroid",
+    "top_shell_thickness": "0.8",
+    "bottom_shell_thickness": "0",
+    "initial_layer_line_width": "0.5",
+    "name": "0.30mm RATRACK ABS @Voron",
+    "inherits": "0.20mm Standard @Voron",
+    "version": "2.4.0.3",
+    "print_extruder_id": [
+        "1"
+    ],
+    "print_extruder_variant": [
+        "Direct Drive Standard"
+    ],
+    "from": "User",
+    "outer_wall_speed": [
+        "120"
+    ],
+    "inner_wall_speed": [
+        "200"
+    ],
+    "initial_layer_speed": [
+        "50"
+    ],
+    "initial_layer_infill_speed": [
+        "105"
+    ],
+    "default_acceleration": [
+        "5000"
+    ],
+    "travel_speed": [
+        "350"
+    ],
+    "outer_wall_acceleration": [
+        "3000"
+    ],
+    "inner_wall_acceleration": [
+        "5000"
+    ],
+    "travel_acceleration": [
+        "7000"
+    ],
+    "initial_layer_acceleration": [
+        "500"
+    ]
+}

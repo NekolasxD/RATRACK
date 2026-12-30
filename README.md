@@ -12,6 +12,14 @@ A modular **19-inch, 16U equipment rack** built from 2020 aluminium profiles. Th
 
 The optional F04.2 door adds two 760 mm uprights and two 490 mm crossbars. Use guide T for the uprights. Insert six extra nuts into the front left core post before closing the frame. The STEP assembly and priced BOM cover the core. Door hardware is provisional.
 
+## Optional Inside41 Lite brackets
+
+[Single STL](core/print/Inside41/Inside41.stl) · [OrcaSlicer plate for 36 brackets](core/print/Inside41/Inside41-ABS.3mf) · [STEP, source and ABS profile](core/print/Inside41)
+
+Inside41 uses the same M4 × 10 screws and hole positions as Inside46. Align the holes with the slot centre. Print one sample first. The thinner ribs have no verified load rating. The assembly manual and core model still use Inside46.
+
+On a Voron 2.4 350 with a 0.4 mm nozzle and ABS limited to 12 mm³/s, OrcaSlicer estimated 3 h 34 min and 80 g for 36 Inside41 brackets, compared with 6 h 51 min and 212 g for Inside46. These are slicer estimates. Check the machine macros and material settings before printing.
+
 ## Build a core
 
 1. Read the [assembly manual](core/RATRACK.pdf) or [text version](core/AUFBAU.md). Check the [parts list](core/BOM.html) locally in a browser. Prices are estimates for Germany.
